@@ -9,14 +9,14 @@ def main():
         return
 
     cuda_avail = torch.cuda.is_available()
-    print("CUDA disponibile:", cuda_avail)
+    print("CUDA available:", cuda_avail)
     if cuda_avail:
         try:
             print("GPU:", torch.cuda.get_device_name(0))
             prop = torch.cuda.get_device_properties(0)
             print(f"VRAM: {prop.total_memory / 1e9:.1f} GB")
         except Exception as e:
-            print("Errore ottenimento info GPU:", e)
+            print("Error retrieving GPU info:", e)
 
 
 if __name__ == "__main__":

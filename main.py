@@ -175,10 +175,10 @@ def main():
         torch.backends.cudnn.benchmark = False
 
         if not torch.cuda.is_available():
-            print("CUDA non disponibile. Serve GPU per caricare il modello in 4-bit.")
+            print("CUDA is not available. A GPU is required to load the model in 4-bit.")
             sys.exit(1)
 
-        print("Caricamento tokenizer...")
+        print("Loading tokenizer...")
         tokenizer = AutoTokenizer.from_pretrained(args.model_id)
         if tokenizer.pad_token is None:
             tokenizer.pad_token = tokenizer.eos_token
@@ -192,7 +192,7 @@ def main():
             bnb_4bit_use_double_quant=True,
         )
 
-        print("Caricamento modello 4-bit... (potrebbe richiedere alcuni minuti)")
+        print("Loading 4-bit model... (this may take a few minutes)")
         # small safe wrapper: bitsandbytes 4-bit models sometimes raise in
         # PreTrainedModel.to — we catch that and continue (returns self).
         try:
@@ -231,8 +231,8 @@ def main():
         model.eval()
 
         PROMPT = (
-            "Esempio:\nUser: Genera UN SOLO numero intero casuale tra 1 e 100.\nAssistant: 42\n\n"
-            "User: Genera UN SOLO numero intero casuale tra 1 e 100.\nAssistant:"
+            "Example:\nUser: Generate A SINGLE random integer between 1 and 100.\nAssistant: 42\n\n"
+            "User: Generate A SINGLE random integer between 1 and 100.\nAssistant:"
         )
 
         results = generate_number_runs(model, tokenizer, PROMPT, args.runs, args.max_new_tokens, args.seed)
