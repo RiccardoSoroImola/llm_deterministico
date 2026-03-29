@@ -1,0 +1,7 @@
+transformers>=4.34.0
+accelerate
+bitsandbytes
+sentencepiece
+# torch is platform/CUDA specific on Windows — install the matching wheel as described in README.md
+# Example (CUDA 12.1):
+# pip install --upgrade --force-reinstall torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
